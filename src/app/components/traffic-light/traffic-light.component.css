@@ -1,0 +1,26 @@
+.traffic-box {
+  background: #111;
+  padding: 8px;
+  border-radius: 12px;
+  width: 60px;
+  box-shadow: 0 0 15px #000;
+  position: relative;
+}
+
+.light {
+  width: 30px;
+  height: 30px;
+  margin: 6px auto;
+  border-radius: 50%;
+  opacity: 0.2;
+  transition: all 0.5s ease;
+}
+
+.red   { background: red; }
+.orange{ background: orange; }
+.green { background: #00ff7f; }
+
+.light.active {
+  opacity: 1;
+  box-shadow: 0 0 15px currentColor;
+}

@@ -1,0 +1,244 @@
+.title {
+  text-align: center;
+  margin: 25px 0 35px;
+  font-size: 36px;
+  color: #ffffff;
+  text-shadow: 0 0 10px rgba(0, 255, 127, 0.7);
+}
+
+.controls {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.controls button {
+  margin: 0 15px 12px;
+  min-width: 150px;
+}
+
+.intersection {
+  position: relative;
+  width: 700px;
+  height: 700px;
+  margin: 0 auto 60px;
+  background: #404040;
+  border: 5px solid #111;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 15px 50px rgba(0,0,0,0.8);
+}
+
+/* Trottoirs gris foncé (très visibles) */
+.sidewalk-north {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 700px;
+  height: 140px;
+  background: #808080;
+  border-bottom: 5px solid #606060;
+  z-index: 1;
+}
+
+.sidewalk-south {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 700px;
+  height: 140px;
+  background: #808080;
+  border-top: 5px solid #606060;
+  z-index: 1;
+}
+
+.sidewalk-east {
+  position: absolute;
+  top: 140px;
+  right: 0;
+  width: 140px;
+  height: 420px;
+  background: #808080;
+  border-left: 5px solid #606060;
+  z-index: 1;
+}
+
+.sidewalk-west {
+  position: absolute;
+  top: 140px;
+  left: 0;
+  width: 140px;
+  height: 420px;
+  background: #808080;
+  border-right: 5px solid #606060;
+  z-index: 1;
+}
+
+/* Routes noires */
+.road-vertical {
+  position: absolute;
+  top: 0;
+  left: 280px;
+  width: 140px;
+  height: 700px;
+  background: #1a1a1a;
+  background-image: linear-gradient(#ffffff44 5px, transparent 5px);
+  background-size: 100% 30px;
+  z-index: 2;
+}
+
+.road-horizontal {
+  position: absolute;
+  top: 280px;
+  left: 0;
+  width: 700px;
+  height: 140px;
+  background: #1a1a1a;
+  background-image: linear-gradient(to right, #ffffff44 5px, transparent 5px);
+  background-size: 30px 100%;
+  z-index: 2;
+}
+
+/* Feux */
+.traffic-light-ns {
+  position: absolute;
+  top: 50px;
+  left: 250px;
+  z-index: 8;
+}
+
+.traffic-light-eo {
+  position: absolute;
+  top: 250px;
+  right: 50px;
+  z-index: 8;
+}
+
+/* Infos */
+.traffic-info {
+  position: absolute;
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  background: rgba(0,0,0,0.75);
+  padding: 10px 16px;
+  border-radius: 10px;
+  text-align: center;
+  z-index: 9;
+}
+
+.ns-info {
+  top: 170px;
+  left: 390px;
+}
+
+.eo-info {
+  bottom: 170px;
+  left: 50px;
+}
+
+/* Voitures */
+.cars-ns {
+  position: absolute;
+  bottom: 150px;
+  left: 295px;
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 8px;
+  z-index: 4;
+}
+
+.cars-eo {
+  position: absolute;
+  top: 295px;
+  left: 150px;
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+  z-index: 4;
+}
+
+.car {
+  font-size: 26px;
+  transition: transform 1s ease-in-out, opacity 0.8s;
+}
+
+.ns-green .car {
+  animation: move-ns 6s linear forwards;
+}
+
+.eo-green .car {
+  animation: move-eo 6s linear forwards;
+}
+
+@keyframes move-ns {
+  0%   { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-740px); opacity: 0; }
+}
+
+@keyframes move-eo {
+  0%   { transform: translateX(0); opacity: 1; }
+  100% { transform: translateX(740px); opacity: 0; }
+}
+
+/* Piétons – MARCHENT UNIQUEMENT SUR LES TROTTOIRS */
+.ped-sidewalk-north {
+  position: absolute;
+  top: 60px;                      /* milieu trottoir nord */
+  font-size: 28px;
+  animation: walk-north-sidewalk 9s linear infinite;
+  z-index: 5;
+}
+
+@keyframes walk-north-sidewalk {
+  0%   { transform: translateX(-150px); opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 1; }
+  100% { transform: translateX(750px); opacity: 0; }
+}
+
+.ped-sidewalk-east {
+  position: absolute;
+  left: 590px;                    /* milieu trottoir est */
+  font-size: 28px;
+  animation: walk-east-sidewalk 9s linear infinite;
+  z-index: 5;
+}
+
+@keyframes walk-east-sidewalk {
+  0%   { transform: translateY(-150px); opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 1; }
+  100% { transform: translateY(750px); opacity: 0; }
+}
+
+/* Statistiques */
+.stats {
+  width: 700px;
+  margin: 0 auto 80px;
+  background: #222;
+  color: white;
+  padding: 30px;
+  border-radius: 14px;
+  box-shadow: 0 10px 35px rgba(0,0,0,0.7);
+  text-align: center;
+}
+
+.bar-chart {
+  display: flex;
+  justify-content: center;
+  gap: 70px;
+  margin-top: 25px;
+}
+
+.bar {
+  width: 90px;
+  background: linear-gradient(#00ff7f, #009944);
+  color: black;
+  font-weight: bold;
+  padding: 10px 0;
+  border-radius: 10px 10px 0 0;
+  min-height: 60px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
